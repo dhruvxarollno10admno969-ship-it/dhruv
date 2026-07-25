@@ -32,7 +32,7 @@ export default function Teams() {
         },
         {
           name: "Sakura Haruno",
-          image: "/teams/Sakura.png",
+          image: "/teams/sakura.png",
           rank: "Medical Ninja",
           ability: "Monster Strength",
           about: "One of the greatest medical ninjas trained by Lady Tsunade.",

@@ -3,7 +3,6 @@ import { useNavigate } from "react-router-dom";
 
 export default function Hero() {
   const navigate = useNavigate();
-
   return (
     <>
       {/* ================= HERO ================= */}
@@ -52,25 +51,28 @@ export default function Hero() {
                 battles.
               </p>
               <div className="  gap-5 flex leading-8 mt-8">
-                <button
-                  className="
-      rounded-full
-      bg-gradient-to-r
-      from-orange-500
-      to-orange-600
-      px-7
-      py-3
-      text-lg
-      font-semibold
-      text-white
-      transition-all
-      duration-300
-      hover:scale-105
-      hover:shadow-[0_0_35px_rgba(249,115,22,.45)]
-    "
-                >
-                  Explore World
-                </button>
+               <>
+     <button
+  onClick={() => navigate("/villages")}
+  className="
+    rounded-full
+    bg-gradient-to-r
+    from-orange-500
+    to-orange-600
+    px-7
+    py-3
+    text-lg
+    font-semibold
+    text-white
+    transition-all
+    duration-300
+    hover:scale-105
+    hover:shadow-[0_0_35px_rgba(249,115,22,.45)]
+  "
+>
+  Explore World
+</button>
+    </>
 
                 <button
                   onClick={() => navigate("/trailer")}

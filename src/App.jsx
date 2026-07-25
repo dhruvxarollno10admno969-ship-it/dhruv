@@ -6,10 +6,9 @@ import Justu from "./components/Justu";
 import Villans from "./components/villans";
 import Team from "./components/team";
 import Trailer from "./components/trailer";
-
 import { Routes, Route } from "react-router-dom";
-
 import AOS from "aos";
+
 import { useEffect } from "react";
 import "aos/dist/aos.css";
 
@@ -23,6 +22,7 @@ function Home() {
       <Justu />
       <Villans />
       <Team />
+
     </>
   );
 }
@@ -37,10 +37,11 @@ function App() {
   }, []);
 
   return (
-    <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/trailer" element={<Trailer />} />
-    </Routes>
+      <Routes>
+  <Route path="/" element={<Home />} />
+  <Route path="/trailer" element={<Trailer />} />
+
+</Routes>
   );
 }
 
