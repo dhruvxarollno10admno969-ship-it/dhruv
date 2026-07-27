@@ -6,6 +6,7 @@ import Justu from "./components/Justu";
 import Villans from "./components/villans";
 import Team from "./components/team";
 import Trailer from "./components/trailer";
+import Villages from "./components/Villages";
 import { Routes, Route } from "react-router-dom";
 import AOS from "aos";
 
@@ -40,7 +41,7 @@ function App() {
       <Routes>
   <Route path="/" element={<Home />} />
   <Route path="/trailer" element={<Trailer />} />
-
+    <Route path="/villages" element={<Villages />} />
 </Routes>
   );
 }

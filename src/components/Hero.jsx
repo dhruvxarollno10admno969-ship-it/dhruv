@@ -52,16 +52,16 @@ export default function Hero() {
               </p>
               <div className="  gap-5 flex leading-8 mt-8">
                 <>
-               <button
-  onClick={() => setSelectedVillage(village)}
-  className="mt-6 w-full bg-orange-500 hover:bg-orange-600 py-3 rounded-xl font-semibold transition"
->
-  Explore Village
-</button>
+                  <button
+                    onClick={() => navigate("/villages")}
+                    className="px-6 py-3 bg-orange-500 rounded-lg hover:bg-orange-600"
+                  >
+                    Explore World
+                  </button>
 
-                <button
-                  onClick={() => navigate("/trailer")}
-                  className="
+                  <button
+                    onClick={() => navigate("/trailer")}
+                    className="
       rounded-full
       border
       border-white/20
@@ -76,9 +76,9 @@ export default function Hero() {
       duration-300
       hover:bg-white/20
     "
-                >
-                  Watch Trailer
-                </button>
+                  >
+                    Watch Trailer
+                  </button>
                 </>
               </div>
             </div>
