@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Eye, EyeOff, Mail, Lock } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
-
+import axios from "axios";
 export default function Login() {
   const navigate = useNavigate();
 
@@ -30,6 +30,8 @@ const handleLogin = async(e) => {
     navigate("/");
 
   } catch (err) {
+    console.log(err);
+    console.log(err.reponse);
     alert(err.response?.data?.message || "Login Failed");
   }
 };
