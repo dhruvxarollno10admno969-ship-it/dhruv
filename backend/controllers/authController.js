@@ -1,9 +1,9 @@
-const User = require("../models/user");
-const bcrypt = require("bcryptjs");
-const jwt = require("jsonwebtoken");
+import User from "../models/user.js";
+import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken";
 
 // Signup
-const registerUser = async (req, res) => {
+export const registerUser = async (req, res) => {
   try {
     const { name, email, password } = req.body;
 
@@ -35,7 +35,7 @@ const registerUser = async (req, res) => {
 };
 
 // Login
-const loginUser = async (req, res) => {
+export const loginUser = async (req, res) => {
   try {
     const { email, password } = req.body;
 
@@ -71,9 +71,4 @@ const loginUser = async (req, res) => {
       message: error.message,
     });
   }
-};
-
-module.exports = {
-  registerUser,
-  loginUser,
 };

@@ -1,16 +1,17 @@
 import { useState } from "react";
 import { Eye, EyeOff, Mail, Lock } from "lucide-react";
-import { Link } from "react-router-dom";
-import axios from "axios";
+import { Link, useNavigate } from "react-router-dom";
 
 export default function Login() {
+  const navigate = useNavigate();
+
   const [showPassword, setShowPassword] = useState(false);
 const [email, setEmail] = useState("");
 const [password, setPassword] = useState("");
 
-const handleLogin = async (e) => {
-  e.preventDefault();
 
+const handleLogin = async(e) => {
+  e.preventDefault();
   try {
     const res = await axios.post(
       "http://localhost:5000/api/auth/login",
@@ -23,8 +24,11 @@ const handleLogin = async (e) => {
     alert(res.data.message);
 
     localStorage.setItem("token", res.data.token);
+    
+    alert("Login Successful")
 
-    console.log(res.data);
+    navigate("/");
+
   } catch (err) {
     alert(err.response?.data?.message || "Login Failed");
   }
@@ -98,6 +102,8 @@ const handleLogin = async (e) => {
             <input
               type="email"
               placeholder="Email Address"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
               className="w-full rounded-xl border border-red-500/30 bg-black/40 py-3 pl-12 pr-4 text-white outline-none transition-all focus:border-red-500 focus:shadow-lg focus:shadow-red-500/30"
             />
 
@@ -112,6 +118,8 @@ const handleLogin = async (e) => {
             <input
               type={showPassword ? "text" : "password"}
               placeholder="Password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
               className="w-full rounded-xl border border-red-500/30 bg-black/40 py-3 pl-12 pr-12 text-white outline-none transition-all focus:border-red-500 focus:shadow-lg focus:shadow-red-500/30"
             />
 
@@ -152,9 +160,10 @@ const handleLogin = async (e) => {
           {/* Login */}
 
           <button
+          onClick={handleLogin}
             className="mt-8 w-full rounded-xl bg-gradient-to-r from-red-600 to-orange-500 py-3 text-lg font-bold text-white transition duration-300 hover:scale-105 hover:shadow-[0_0_30px_rgba(255,0,0,0.6)]"
           >
-            🍥 Enter Hidden Leaf
+            🍥 Enter Hidden Leaf 
           </button>
 
           {/* Divider */}
