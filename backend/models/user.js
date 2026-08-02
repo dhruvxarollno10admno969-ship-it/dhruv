@@ -4,16 +4,16 @@ const userSchema = new mongoose.Schema(
   {
     name: {
       type: String,
-      import: true,
+      required : true,
     },
     email: {
       type: String,
-      import: true,
+      required : true,
       unique: true,
     },
     password: {
       type: String,
-      import: true,
+      required : true,
     },
   },
   {

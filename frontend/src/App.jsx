@@ -8,7 +8,7 @@ import Team from "./components/team";
 import Trailer from "./components/trailer";
 import Villages from "./components/Villages";
 import Login from "./pages/Login";
-import Signin from "./pages/Signin";
+import Signup from "./pages/signup";
 import { Routes, Route } from "react-router-dom";
 import AOS from "aos";
 
@@ -45,7 +45,7 @@ function App() {
   <Route path="/trailer" element={<Trailer />} />
     <Route path="/villages" element={<Villages />} />
     <Route path="/login" element={<Login />} />
-   <Route path="/signup" element={<Signin />} />
+   <Route path="/signup" element={<Signup />} />
 </Routes>
   );
 }
