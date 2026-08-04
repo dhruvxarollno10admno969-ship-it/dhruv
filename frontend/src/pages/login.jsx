@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Eye, EyeOff, Mail, Lock } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
+import toast from "react-hot-toast";
 import axios from "axios";
 export default function Login() {
   const navigate = useNavigate();
@@ -20,21 +21,25 @@ const handleLogin = async(e) => {
         password,
       }
     );
+console.log(res.data);
 
-    alert(res.data.message);
+//token saved
+localStorage.setItem("token", res.data.token);
+    toast.success(res.data.message|| "🎉 Account Created Successfully!");
 
-    localStorage.setItem("token", res.data.token);
-    
-    alert("Login Successful")
+    // 2 sec baad Login page
+    setTimeout(() => {
+      navigate("/");
+    }, 2000);
 
-    navigate("/");
+    } catch (err) {
+      console.log(err);
 
-  } catch (err) {
-    console.log(err);
-    console.log(err.reponse);
-    alert(err.response?.data?.message || "Login Failed");
-  }
-};
+      toast.error(err.response?.data?.message || "❌ Signup Failed");
+    }
+  };
+
+
   return (
     <div className="relative min-h-screen overflow-hidden">
 
