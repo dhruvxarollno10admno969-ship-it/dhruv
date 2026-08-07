@@ -150,7 +150,15 @@ export default function Villages() {
 
       {selectedVillage && (
         <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 px-4">
-          <div className="bg-zinc-900 rounded-xl max-w-2xl w-full p-6 relative">
+          <div  className="
+    bg-zinc-900
+    rounded-xl
+    max-w-2xl
+    w-full
+    max-h-[90vh]
+    overflow-y-auto
+    relative
+    shadow-2xl">
 
             <button
               onClick={() => setSelectedVillage(null)}

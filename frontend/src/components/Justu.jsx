@@ -257,7 +257,15 @@ export default function JutsuSection() {
       </div>
       {selectedJutsu && (
         <div className="fixed inset-0 flex items-center justify-center bg-black/80 z-50 p-4">
-          <div className="bg-zinc-900 rounded-2xl max-w-xl w-full max-h-[100vh] overflow-hidden">
+          <div className="
+    bg-zinc-900
+    rounded-xl
+    max-w-2xl
+    w-full
+    max-h-[90vh]
+    overflow-y-auto
+    relative
+    shadow-2xl">
            <div>
             <button
               onClick={() => setSelectedJutsu(null)}
