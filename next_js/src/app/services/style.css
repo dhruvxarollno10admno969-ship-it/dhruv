@@ -1,0 +1,20 @@
+.h1 
+{      
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    margin-top: 50px;
+    color: red;
+    font-size: 2rem;
+    font-weight: bold;
+}
+.service_Card
+{      
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    margin-top: 10px;
+
+}
